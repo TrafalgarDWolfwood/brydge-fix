@@ -1,0 +1,3 @@
+<resources>
+    <string name="touch_mode_description">Translates Brydge trackpad clicks and drags into touch input in the apps you select. Uses the foreground app name to switch modes.</string>
+</resources>
