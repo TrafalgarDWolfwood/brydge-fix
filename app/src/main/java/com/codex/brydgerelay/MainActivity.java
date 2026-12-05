@@ -87,7 +87,7 @@ public final class MainActivity extends Activity {
     private final Shizuku.OnRequestPermissionResultListener permission = (request, result) -> {
         if (request != 1) return;
         if (result == PackageManager.PERMISSION_GRANTED) startRelay();
-        else status.setText("Allow Brydge Trackpad in Shizuku to start the relay.");
+        else status.setText(R.string.shizuku_permission_required);
     };
 
     @Override public void onCreate(Bundle state) {
@@ -349,7 +349,7 @@ public final class MainActivity extends Activity {
         int width = Math.min(getResources().getDisplayMetrics().widthPixels - dp(48), dp(560));
         frame.addView(content, new LinearLayout.LayoutParams(width, -2));
 
-        TextView title = text("Brydge Trackpad", 32, 0xffeef8f3);
+        TextView title = text(getString(R.string.app_name), 32, 0xffeef8f3);
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         add(content, title, 0);
         add(content, text("For the Brydge 12.3 Pro+ paired with your Fold.", 16, 0xffbecfc6), 8);

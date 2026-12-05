@@ -1,15 +1,15 @@
 # Brydge Fix
 
-Brydge Fix restores trackpad input on Android for the Brydge 12.3 Pro+ keyboard for Surface. The APK appears as **Brydge Trackpad** on Android.
+Brydge Fix restores trackpad input on Android for the Brydge 12.3 Pro+ keyboard for Surface.
 
 **Tested device:** Samsung Galaxy Z Fold7 only, including Samsung DeX.
 
 ## Install
 
-1. Download `Brydge-Trackpad.apk` from [Releases](../../releases/latest) and install it on Android 14 or newer.
+1. Download `Brydge-Fix.apk` from [Releases](../../releases/latest) and install it on Android 14 or newer.
 2. Pair the Brydge in Android Bluetooth settings and enable the trackpad with **Fn + Left Alt** if it is off.
 3. Install and start [Shizuku](https://shizuku.rikka.app/guide/setup/). On a stock phone, you can start it using Wireless debugging or from a computer over USB debugging. Start Shizuku again after a phone reboot.
-4. Open **Brydge Trackpad**, tap **Start relay**, and approve the Shizuku request. Look for the connected status before using the trackpad.
+4. Open **Brydge Fix**, tap **Start relay**, and approve the Shizuku request. Look for the connected status before using the trackpad.
 
 One-finger pointer movement, two-finger scrolling and three-finger gestures use Android's native trackpad handling. Enable **Tap dragging** in the app to double-tap and drag. That toggle changes Android's system-wide trackpad setting.
 
@@ -31,6 +31,6 @@ Use PowerShell 7, a JDK supported by your Android Build Tools with Java 17 compi
 ./build.ps1
 ```
 
-The script fetches its dependencies and creates `build/Brydge-Trackpad-unsigned.apk`. To install a local build, sign it with Android SDK `apksigner` and a key you control. Android requires the same signing key to update an existing installation.
+The script fetches its dependencies and creates `build/Brydge-Fix-unsigned.apk`. To install a local build, sign it with Android SDK `apksigner` and a key you control. Android requires the same signing key to update an existing installation.
 
 Shizuku API 13.1.5 is distributed under the [MIT License](third_party/Shizuku-API.txt).

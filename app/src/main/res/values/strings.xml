@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Brydge Fix</string>
+    <string name="shizuku_permission_required">Allow Brydge Fix in Shizuku to start the relay.</string>
+</resources>

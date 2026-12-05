@@ -31,7 +31,8 @@ $null = New-Item -ItemType Directory -Force $dependencies
 $scratch = [IO.Path]::GetFullPath((Join-Path $buildDir ([guid]::NewGuid().ToString())))
 $classes = Join-Path $scratch 'classes'
 $dexDir = Join-Path $scratch 'dex'
-$null = New-Item -ItemType Directory $scratch, $classes, $dexDir
+$generated = Join-Path $scratch 'generated'
+$null = New-Item -ItemType Directory $scratch, $classes, $dexDir, $generated
 
 try {
     $shizukuVersion = '13.1.5'
@@ -56,7 +57,7 @@ try {
     $compiledResources = Join-Path $scratch 'resources.zip'
     $baseApk = Join-Path $scratch 'base.apk'
     & $aapt2 compile --dir (Join-Path $sourceDir 'res') -o $compiledResources
-    & $aapt2 link -o $baseApk -I $androidJar --manifest (Join-Path $sourceDir 'AndroidManifest.xml') $compiledResources
+    & $aapt2 link -o $baseApk -I $androidJar --manifest (Join-Path $sourceDir 'AndroidManifest.xml') --java $generated $compiledResources
     $annotations = Join-Path $dependencies 'annotation-1.3.0.jar'
     if (-not (Test-Path -LiteralPath $annotations)) {
         $download = Join-Path $scratch 'annotation.jar'
@@ -64,7 +65,7 @@ try {
         Move-Item -LiteralPath $download -Destination $annotations
     }
     $classPath = (@($androidJar, $annotations) + $dependencyJars) -join [IO.Path]::PathSeparator
-    $sources = (Get-ChildItem (Join-Path $sourceDir 'java') -Recurse -Filter '*.java' -File).FullName
+    $sources = (Get-ChildItem (Join-Path $sourceDir 'java'), $generated -Recurse -Filter '*.java' -File).FullName
     & $javac --release 17 -classpath $classPath -d $classes @sources
 
     $classFiles = (Get-ChildItem $classes -Recurse -Filter '*.class' -File).FullName
@@ -77,7 +78,7 @@ try {
     } finally {
         $apk.Dispose()
     }
-    $outputApk = Join-Path $buildDir 'Brydge-Trackpad-unsigned.apk'
+    $outputApk = Join-Path $buildDir 'Brydge-Fix-unsigned.apk'
     & $zipalign -f 4 $baseApk $outputApk
     Write-Output $outputApk
 } finally {
