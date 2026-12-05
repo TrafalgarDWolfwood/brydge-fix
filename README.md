@@ -1,6 +1,8 @@
 # Brydge Fix
 
-Brydge Fix restores trackpad input on a Samsung Galaxy Z Fold7 paired with a Brydge 12.3 Pro+ keyboard for Surface. The APK appears as **Brydge Trackpad** on Android. It has been tested on the Fold7, including in Samsung DeX. Other keyboards and Android builds have not been verified.
+Brydge Fix restores trackpad input on Android for the Brydge 12.3 Pro+ keyboard for Surface. The APK appears as **Brydge Trackpad** on Android.
+
+**Tested device:** Samsung Galaxy Z Fold7 only, including Samsung DeX.
 
 ## Install
 
@@ -11,7 +13,11 @@ Brydge Fix restores trackpad input on a Samsung Galaxy Z Fold7 paired with a Bry
 
 One-finger pointer movement, two-finger scrolling and three-finger gestures use Android's native trackpad handling. Enable **Tap dragging** in the app to double-tap and drag. That toggle changes Android's system-wide trackpad setting.
 
-For a game such as Hearthstone that shows a pointer but ignores clicks, select it under **Touch mode apps** and enable **Brydge Touch mode** in Android Accessibility settings. The optional service observes window focus and routes trackpad clicks as touch inside selected app content. Regular trackpad use does not require the Accessibility service. Android may ask you to allow restricted settings for a sideloaded Accessibility service.
+## Touch mode
+
+Touch mode is for apps that don't support pointer clicks, such as Hearthstone. It turns trackpad clicks and drags into touchscreen taps and drags inside the apps you select.
+
+To use it, choose an app under **Touch mode apps** and enable **Brydge Touch mode** in Android Accessibility settings. Touch mode is optional. Android may ask you to allow restricted settings for a sideloaded Accessibility service.
 
 ## How it works
 
